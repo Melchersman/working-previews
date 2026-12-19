@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Two purchases, one customer · Sales import preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f5fa;color:#15244b}main{width:min(1060px,92%);margin:32px auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:22px;border-bottom:1px solid #d6dce7}header b{letter-spacing:-.8px;font-size:20px}header span,footer{color:#52607e;font-size:13px}strong{color:#2451d9}h1{font-size:clamp(33px,5vw,59px);line-height:1.06;letter-spacing:-.05em;margin:29px 0 14px}p{color:#52607e;margin:8px 0 22px}h2{font-size:20px;margin:0;letter-spacing:-.8px}
+.actions,.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #d3d9e6;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:650}button:hover{border-color:#244fdc;background:#f0f4ff}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #f49534}.actions button{text-align:left;padding:16px;font-size:16px}.actions button b{display:inline-block;background:#e9eeff;color:#1646bc;padding:4px 10px;border-radius:6px;margin-right:7px}.actions button:first-child{background:#264edc;color:white}.actions button:first-child:hover{background:#1a3aba}
+#notice{min-height:64px;background:#e4ebff;border-left:4px solid #3157df;padding:18px 20px;border-radius:6px;margin:16px 0;color:#183ea9}
+section{background:white;border:1px solid #dee3ef;border-radius:16px;overflow:hidden;margin-bottom:20px}
+.metrics{gap:0;border-bottom:1px solid #e4e8ef}.metrics div{padding:19px 24px;border-right:1px solid #e4e8ef;color:#596683;font-size:14px}.metrics div:last-child{border:0}.metrics b{display:block;color:#12234e;font-size:32px;font-weight:650}
+.row{padding:20px 24px}.scroller{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}th,td{border-top:1px solid #e7ebf1;padding:14px 16px}th{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#596683;background:#f8f9fc}td:first-child,th:first-child{padding-left:24px}td:last-child{color:#166451;font-weight:600}td[data-refund]{color:#a83f26}aside{color:#52607e;padding:18px 24px;font-size:14px;border-top:1px solid #e7ebf1}small{display:block;margin:13px 0;color:#546389}footer{padding-top:4px}details{border-top:1px solid #d6dce7;padding:17px 0;margin-top:20px}summary{cursor:pointer;font-weight:600}li{margin:6px 0}
+@media(max-width:730px){.actions{grid-template-columns:1fr;gap:7px}.actions button{padding:9px 14px}main{margin:18px auto}h1{font-size:37px}.metrics div{font-size:12px;padding:12px}.metrics b{font-size:24px}.row{padding:16px}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:13px 15px;border-top:1px solid #e7ebf1;gap:8px}td,td:first-child{padding:0;border:0}td:before{content:attr(data-title);display:block;color:#617191;font-size:11px;font-weight:500}td:nth-child(2){grid-row:1;grid-column:1/-1}aside{padding:14px}#notice{font-size:15px;padding:13px}p{font-size:15px}.metrics{grid-template-columns:1fr 1fr 1.25fr}}
+</style><main>
+<header><b><strong>▤</strong> &nbsp;Sales import preview</b><span>Sample data only &nbsp; / &nbsp; No connected accounts</span></header>
+<h1>One customer. Two purchases.</h1>
+<p>The first sale is already in the table. Replay it, add a second purchase from the same email, then refund the first.</p>
+<div class="actions"><button id="again"><b>1</b> Replay sale 1041</button><button id="next"><b>2</b> Add sale 1042</button><button id="refund"><b>3</b> Refund sale 1041</button></div>
+<div id="notice" role="status">Sale 1041 created one row. Its sale ID distinguishes it from later purchases.</div>
+<section>
+<div class="metrics"><div>Sales rows<b id="sales">1</b></div><div>Customers<b id="people">1</b></div><div>After refunds<b id="net">$19.00</b></div></div>
+<div class="row"><h2>Sales table</h2><div><button id="reset">Reset</button> <button id="export">Download CSV ↓</button></div></div>
+<div class="scroller"><table><thead><tr><th>Sale ID</th><th>Email</th><th>Date</th><th>Product ID</th><th>Amount</th><th>Refund</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<aside>Amounts in USD before fees. Refunding a sale keeps the original amount and records the refund separately.</aside></section>
+<details><summary>How to check this against a real store</summary><ol><li>Use an agreed test product and a fictional customer. Compare the source receipt with all seven fields in the destination.</li><li>Replay the original event. Verify the row count stays unchanged.</li><li>Make a second test purchase using the same address. The new sale should get its own row.</li><li>Check a full refund against the original sale ID. Confirm that replaying the old sale leaves its refunded status intact.</li></ol><p>The buttons simulate events in this browser. Nothing is charged, refunded or written to a live store.</p></details>
+<footer><span>Melchersman &nbsp; · &nbsp; Storefront workflow study</span><span>Fictional purchases · Full refunds only</span></footer></main>
+<script>
+const id=x=>document.getElementById(x),db=new Map(),fmt=v=>(v/100).toFixed(2);
+const records=[['1041','maya@example.com','2026-12-12','GUIDE-01',1900],['1042','maya@example.com','2026-12-13','KIT-07',2950]];
+const labels=['Sale ID','Email','Date','Product ID','Amount USD','Refund USD','Status'];
+function event(n,refund=false){
+ const [key,email,day,sku,price]=records[n],previous=db.get(key);
+ if(previous&&!refund)return key+' is already recorded. No extra row was added'+(previous.refund?' and its refund is unchanged.':'.');
+ if(refund&&previous?.refund)return 'Refund already recorded. No amount was deducted twice.';
+ if(refund&&!previous)return 'Missing original sale. Hold for review.';
+ db.set(key,{key,email,day,sku,price,refund:refund?price:0});
+ if(refund)return 'Sale 1041 was updated in place. Its original $19.00 remains visible for reconciliation.';
+ return n?'Sale 1042 has a different ID. Both purchases are retained for the same email address.':'Sale 1041 created one row. Its sale ID distinguishes it from later purchases.';
+}
+const data=()=>Array.from(db.values(),o=>[o.key,o.email,o.day,o.sku,fmt(o.price),fmt(o.refund),o.refund?'Refunded':'Paid']);
+function render(message){
+ id('notice').textContent=message;id('rows').replaceChildren();
+ id('sales').textContent=db.size;id('people').textContent=new Set([...db.values()].map(x=>x.email)).size;
+ id('net').textContent='$'+fmt([...db.values()].reduce((s,r)=>s+r.price-r.refund,0));
+ for(const row of data()){
+ const tr=id('rows').insertRow();
+ row.forEach((v,i)=>{let td=tr.insertCell();td.textContent=(i===4||i===5?'$':'')+v;td.dataset.title=labels[i];if(v==='Refunded')td.dataset.refund='yes'})
+ }
+}
+id('again').onclick=()=>render(event(0));id('next').onclick=()=>render(event(1));id('refund').onclick=()=>render(event(0,true));
+id('reset').onclick=()=>{db.clear();render(event(0))};
+id('export').onclick=()=>{
+ const csv=[labels,...data()].map(r=>r.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='sample-sales.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+render(event(0));
+</script></html>
