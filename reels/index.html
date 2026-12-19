@@ -1,0 +1,14 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Melchersman · Selected films</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#fbf8ef;font:15px system-ui,sans-serif}main{display:grid;grid-template-columns:27fr 59fr;align-items:center;gap:clamp(14px,3vw,48px);margin:4vh auto;width:min(92%,125vh,1190px)}video{background:#16171b;display:block;width:100%;border-radius:14px;box-shadow:0 10px 30px #0005}figure{margin:0}figure:first-child video{aspect-ratio:9/16}figure:last-child video{aspect-ratio:16/9}figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-top:14px;font-size:18px;font-weight:500;letter-spacing:-.4px}span{font-size:13px;color:#c4c5c9;letter-spacing:.4px;font-weight:400}
+@media(max-width:730px){main{width:92%;grid-template-columns:1fr;margin:24px auto 50px;gap:32px}figure:first-child{width:min(100%,43vh);justify-self:center}figcaption{font-size:16px}}
+</style>
+<main>
+<figure><video controls playsinline preload="metadata" poster="moon.jpg" src="moon.mp4" aria-label="Short product reel for Mira’s Moon Garden, a coloring book"></video><figcaption>Mira’s Moon Garden <span>Product concept · 0:11</span></figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="../motion/preview.jpg" src="../motion/preview.mp4" aria-label="Animated dinosaur skeleton turns and roars"></video><figcaption>Fossil Call <span>Exhibit concept · 0:04</span></figcaption></figure>
+</main><script>
+const films=document.querySelectorAll('video');
+for(const f of films)f.onplay=()=>films.forEach(other=>{if(other!==f)other.pause()})
+</script></html>
